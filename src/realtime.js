@@ -72,7 +72,8 @@ export class RealtimeVoiceClient {
         if (this.ws === socket) this.ws = null;
         this.connectPromise = null;
         this.closePeers();
-        this.emit("status", "اتصال قطع شد؛ در حال تلاش دوباره…");
+        this.setMicrophone(false).catch(() => {});
+        this.emit("status", "اتصال قطع شد؛ میکروفون برای حفظ حریم خصوصی خاموش شد");
         if (!settled) {
           settled = true;
           reject(new Error("اتصال به سرور برقرار نشد"));
@@ -181,7 +182,10 @@ export class RealtimeVoiceClient {
   setSpeaker(enabled) {
     this.speakerEnabled = Boolean(enabled);
     for (const peer of this.peers.values()) {
-      if (peer.audio) peer.audio.muted = !this.speakerEnabled;
+      if (peer.audio) {
+        peer.audio.muted = !this.speakerEnabled;
+        if (this.speakerEnabled) peer.audio.play().catch(() => {});
+      }
     }
     this.emit("speaker", this.speakerEnabled);
   }
@@ -243,7 +247,7 @@ export class RealtimeVoiceClient {
         return;
       case "error":
         this.emit("error", message.message || "خطای ناشناخته سرور");
-        if (message.code === "ROOM_NOT_FOUND" && this.roomIntent) {
+        if ((message.code === "ROOM_NOT_FOUND" || message.code === "ROOM_FULL") && this.roomIntent) {
           this.roomIntent = null;
           this.room = null;
           this.closePeers();
