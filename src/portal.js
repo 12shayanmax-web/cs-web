@@ -295,9 +295,11 @@ function localizeGameFrame() {
   const mapLine = $('.map', doc);
   const cta = $('.cta', doc);
   const hint = $('.hint', doc);
+  const loading = $('#loading', doc);
   if (mapLine) mapLine.innerHTML = 'CSWEB <span>حالت آفلاین</span> · تمرین محلی';
   if (cta) cta.textContent = 'برای شروع لمس کن';
   if (hint) hint.textContent = state.device === 'mobile' ? 'حرکت با جوی‌استیک · چرخاندن دید با کشیدن انگشت' : 'W A S D حرکت · ماوس چرخاندن دید · Esc توقف';
+  if (loading) loading.textContent = 'در حال آماده‌سازی محیط سه‌بعدی…';
 }
 function launchGame() {
   $('#offline-screen').classList.remove('active');
