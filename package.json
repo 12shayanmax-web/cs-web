@@ -1,12 +1,19 @@
 {
   "name": "csweb",
   "private": true,
-  "version": "0.1.0",
-  "description": "CSWEB browser game portal and mobile interface",
+  "version": "0.2.0",
+  "description": "CSWEB browser portal with realtime rooms and WebRTC voice",
+  "type": "module",
   "scripts": {
     "setup:game": "git submodule update --init --recursive && npm --prefix game ci",
     "build": "node scripts/build.mjs",
-    "build:pages": "node scripts/build.mjs"
+    "build:pages": "node scripts/build.mjs",
+    "start": "node server/index.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ws": "8.23.2"
+  }
 }
