@@ -18,16 +18,22 @@ const lockLine = "const NO_LOCK = navigator.webdriver === true || new URLSearchP
 const patchedLockLine = "const NO_LOCK = navigator.webdriver === true || new URLSearchParams(location.search).get('nolock') === '1' || new URLSearchParams(location.search).get('mobile') === '1';";
 if (main.includes(lockLine)) main = main.replace(lockLine, patchedLockLine);
 else if (!main.includes("get('mobile') === '1'")) throw new Error('Could not find expected NO_LOCK line in game/src/main.js');
+
+// Keep the in-game loader readable and report initialization failures instead of leaving a disabled button silently.
+if (main.includes(oldProgress)) main = main.replace(oldProgress, newProgress);
+else if (!main.includes("آماده است؛ برای ورود کلیک کن")) throw new Error('Could not find expected game loading block in game/src/main.js');
 await writeFile(gameMain, main);
 
 let html = await readFile(gameHtml, 'utf8');
 html = html.replace('<title>Dust2 A — Browser FPS</title>', '<title>CSWEB — Browser Edition</title>')
   .replace('CLICK TO PLAY', 'برای شروع لمس کن')
-  .replace('WASD move · Shift crouch · Ctrl walk · Space jump · 1/2/3 weapons · RMB aim · R reload · E defuse', 'W A S D حرکت · ماوس چرخاندن دید · Esc توقف');
+  .replace('WASD move · Shift crouch · Ctrl walk · Space jump · 1/2/3 weapons · RMB aim · R reload · E defuse', 'W A S D حرکت · ماوس چرخاندن دید · Esc توقف')
+  .replace('loading map…', 'در حال آماده‌سازی محیط بازی...');
 await writeFile(gameHtml, html);
 
 const base = process.env.PAGES_BASE_PATH || './';
-const gameBase = base === './' ? './game/' : `${base.replace(/\/$/, '')}/game/`;
+// The game is served from /game/ on Render. In a relative-root deployment, its assets must be relative to that iframe URL (./), not ./game/ (which would incorrectly resolve to /game/game/).
+const gameBase = base === './' ? './' : `${base.replace(/\/$/, '')}/game/`;
 const build = spawnSync('npm', ['run', 'build'], {
   cwd: game,
   stdio: 'inherit',
