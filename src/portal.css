@@ -16,3 +16,63 @@
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 .game-screen.layout-preview{background:radial-gradient(ellipse at 50% 42%,rgba(72,101,123,.25),transparent 58%),linear-gradient(145deg,#172432,#0b1118 68%)}.game-screen.layout-preview::before{content:'CSWEB  /  MOBILE CONTROL PREVIEW';position:absolute;inset:0;display:grid;place-items:center;color:rgba(222,232,241,.18);font:600 clamp(13px,2vw,22px) var(--latin);letter-spacing:4px;direction:ltr;pointer-events:none}.game-screen.layout-preview iframe,.game-screen.layout-preview .game-toolbar{display:none}.game-screen.layout-preview .touch-layer{z-index:2}
+
+
+/* Realtime rooms and peer-to-peer voice */
+.realtime-panel{max-width:850px;margin-top:24px;padding:20px;background:rgba(23,32,42,.8);border:1px solid var(--line);border-radius:5px}
+.realtime-status{display:flex;align-items:center;gap:9px;padding-bottom:14px;border-bottom:1px solid var(--line);color:#b5c1cc;font-size:11px}
+.connection-indicator{width:8px;height:8px;border-radius:50%;background:#c67d5f;box-shadow:0 0 0 4px rgba(198,125,95,.1);flex:none}
+.connection-indicator.connected{background:#75b696;box-shadow:0 0 0 4px rgba(117,182,150,.12)}
+.realtime-status .quiet-button{margin-right:auto;padding:5px 8px;font-size:10px}
+.realtime-form{padding:16px 0 18px}
+.online-field{display:flex;flex-direction:column;gap:7px;min-width:0;color:#9eabb7;font-size:10px}
+.online-field input{width:100%;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.13);border-radius:3px;background:rgba(7,12,17,.42);color:#ecf0f3;font:500 12px var(--font);outline:none}
+.online-field input:focus{border-color:rgba(217,166,78,.65);box-shadow:0 0 0 3px rgba(217,166,78,.08)}
+.online-field input::placeholder{color:#667684}
+.room-action-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.room-action-card{display:flex;flex-direction:column;gap:10px;padding:13px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);border-radius:4px}
+.room-action-card .primary-button,.room-action-card .secondary-button{width:100%;margin:0;min-width:0}
+.room-action-card .secondary-button{padding:11px 13px}
+.active-room{margin:3px 0 18px;padding:16px;border:1px solid rgba(117,182,150,.32);background:linear-gradient(145deg,rgba(36,65,58,.23),rgba(12,21,24,.35));border-radius:4px}
+.active-room[hidden]{display:none}
+.room-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.09)}
+.room-heading small,.invite-code small{display:block;color:#92a1ae;font-size:9px}
+.room-heading h3{margin:5px 0 0;font-size:18px}
+.invite-code{text-align:left;direction:ltr}
+.invite-code b{display:block;margin:4px 0;font:700 17px var(--latin);letter-spacing:3px;color:var(--accent2)}
+.invite-code button{border:0;background:none;color:#b9c9d6;font-size:9px;cursor:pointer}
+.room-members-heading{display:flex;justify-content:space-between;align-items:center;margin:14px 0 9px;font-size:11px}
+.room-members-heading span{color:#9eabb7;font:500 10px var(--latin)}
+.room-players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.room-player{display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;border:1px solid rgba(255,255,255,.08);background:rgba(7,12,17,.32);border-radius:3px}
+.room-player-avatar{width:29px;height:29px;display:grid;place-items:center;flex:none;background:#293b4a;color:#c8d6e0;font:700 10px var(--latin);border-radius:3px}
+.room-player-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e0e7ed;font-size:10px}
+.room-player-role{margin-right:auto;flex:none;color:#9eabb7;font-size:9px}
+.room-player-mic{color:#82c3a2;font-size:13px}
+.voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.voice-button{flex:1;min-width:120px;padding:10px 12px;border:1px solid rgba(255,255,255,.14);border-radius:3px;background:rgba(255,255,255,.045);color:#dce4eb;font:600 10px var(--font);cursor:pointer}
+.voice-button:disabled{opacity:.42;cursor:not-allowed}
+.mic-voice-button[aria-pressed="true"]{border-color:rgba(117,182,150,.6);background:rgba(117,182,150,.13);color:#a7dfc2}
+.leave-voice-button{flex:0 0 auto;color:#d9a28e;border-color:rgba(198,125,95,.28)}
+.voice-status{margin:10px 0 0;color:#92a1ae;font-size:10px;line-height:1.8}
+.public-rooms{margin-top:5px;border-top:1px solid var(--line);padding-top:15px}
+.public-room-list{display:grid;gap:7px;margin-top:9px}
+.public-room{display:flex;align-items:center;gap:12px;padding:10px 11px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.08);border-radius:3px}
+.public-room-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.public-room-info b{font-size:11px;color:#d9e1e8}
+.public-room-info small{font-size:9px;color:#8795a2}
+.public-room-code{font:600 10px var(--latin);letter-spacing:1px;color:var(--accent2);direction:ltr}
+.public-room button{margin-right:auto;padding:7px 10px;border:1px solid rgba(217,166,78,.35);background:rgba(217,166,78,.08);color:#e4c28e;font:500 10px var(--font);cursor:pointer;border-radius:3px}
+.public-room button:disabled{opacity:.4;cursor:not-allowed}
+.empty-rooms{margin:0;padding:15px 4px;color:#8795a2;text-align:center;font-size:10px}
+@media(max-width:680px){
+  .realtime-panel{margin-top:18px;padding:13px}
+  .room-action-grid{grid-template-columns:1fr;gap:8px}
+  .room-action-card{padding:10px}
+  .active-room{padding:12px}
+  .room-players{grid-template-columns:1fr}
+  .room-heading h3{font-size:15px}
+  .voice-button{min-width:calc(50% - 5px)}
+  .public-room{gap:8px;padding:9px}
+  .public-room button{padding:7px 8px}
+}
