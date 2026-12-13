@@ -1,0 +1,12 @@
+{
+  "name": "csweb",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CSWEB browser game portal and mobile interface",
+  "scripts": {
+    "setup:game": "git submodule update --init --recursive && npm --prefix game ci",
+    "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

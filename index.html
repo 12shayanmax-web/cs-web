@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#10151d" />
+  <meta name="description" content="CSWEB — تجربه‌ای سه‌بعدی در مرورگر" />
+  <title>CSWEB | Browser Edition</title>
+  <link rel="stylesheet" href="./src/portal.css" />
+  <script type="module" src="./src/portal.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <main id="app">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="CSWEB home">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span class="brand-word">CS<span>WEB</span></span>
+      </a>
+      <div class="topbar-meta">
+        <span class="edition-dot"></span>
+        <span>نسخه آزمایشی</span>
+        <span class="meta-separator">/</span>
+        <span class="meta-code">BROWSER EDITION</span>
+      </div>
+      <button class="icon-button" id="open-settings" type="button" title="تنظیمات" aria-label="تنظیمات">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Zm9 3.4-.1-1.6-2-.5a7.2 7.2 0 0 0-.7-1.7l1.1-1.8-2.2-2.2-1.8 1.1a7.2 7.2 0 0 0-1.7-.7l-.5-2h-3.1l-.5 2a7.2 7.2 0 0 0-1.7.7L6 4.2 3.8 6.4l1.1 1.8a7.2 7.2 0 0 0-.7 1.7l-2 .5-.1 3.1 2 .5c.2.6.4 1.2.7 1.7l-1.1 1.8L6 19.7l1.8-1.1c.5.3 1.1.5 1.7.7l.5 2h3.1l.5-2c.6-.2 1.2-.4 1.7-.7l1.8 1.1 2.2-2.2-1.1-1.8c.3-.5.5-1.1.7-1.7l2-.5.1-1.5Z"/></svg>
+      </button>
+    </header>
+
+    <section class="screen active" id="device-screen" aria-labelledby="device-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> آماده ورود به میدان؟</div>
+        <h1 id="device-title">اول، دستگاهت<br><em>رو انتخاب کن</em></h1>
+        <p class="lead">CSWEB برای نمایشگر و روش کنترل دستگاهت تنظیم می‌شود</p>
+        <div class="device-grid">
+          <button class="choice-card" data-device="desktop" type="button">
+            <span class="choice-icon desktop-icon"><svg viewBox="0 0 48 48"><rect x="5" y="7" width="38" height="26" rx="3"/><path d="M18 41h12M24 33v8M10 28h28"/></svg></span>
+            <span class="choice-title">رایانه</span>
+            <span class="choice-caption">کیبورد و ماوس</span>
+            <span class="choice-check">✓</span>
+          </button>
+          <button class="choice-card" data-device="mobile" type="button">
+            <span class="choice-icon phone-icon"><svg viewBox="0 0 48 48"><rect x="12" y="3.5" width="24" height="41" rx="4"/><path d="M20 9h8M22 38.5h4"/></svg></span>
+            <span class="choice-title">موبایل</span>
+            <span class="choice-caption">کنترل لمسی قابل تنظیم</span>
+            <span class="choice-check">✓</span>
+          </button>
+        </div>
+        <button class="primary-button" id="device-continue" type="button" disabled>ادامه <span>←</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-frame"><img src="./media/map-preview.jpg" alt="" /><div class="art-shade"></div></div>
+        <div class="art-coordinate">DUST II <b>31°</b><br><span>A SITE / TRAINING MAP</span></div>
+        <div class="art-crosshair"><i></i><i></i><i></i><i></i></div>
+        <div class="art-index">01 <span>—</span> 03</div>
+      </div>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">BUILT FOR THE BROWSER</span></footer>
+    </section>
+
+    <section class="screen" id="quality-screen" aria-labelledby="quality-title">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> مرحله دوم / عملکرد</div>
+        <h2 id="quality-title">کیفیت گرافیک رو<br><em>مشخص کن</em></h2>
+        <p class="lead">می‌توانی هر زمان از نو انتخاب کنی؛ تنظیمات روی اجرای بعدی اعمال می‌شوند</p>
+      </div>
+      <div class="quality-grid">
+        <button class="quality-card" data-quality="low" type="button">
+          <span class="quality-top"><span>01</span><span class="quality-tag">سبک</span></span>
+          <span class="quality-symbol low-symbol"><i></i><i></i><i></i></span>
+          <strong>ضعیف</strong><small>برای دستگاه‌های ضعیف و موبایل</small>
+          <span class="quality-detail">مصرف کمتر منابع</span>
+          <span class="choice-check">✓</span>
+        </button>
+        <button class="quality-card" data-quality="medium" type="button">
+          <span class="quality-top"><span>02</span><span class="quality-tag">متعادل</span></span>
+          <span class="quality-symbol medium-symbol"><i></i><i></i><i></i><i></i></span>
+          <strong>متوسط</strong><small>تعادل بین کیفیت و سرعت</small>
+          <span class="quality-detail">پیشنهادی برای اکثر دستگاه‌ها</span>
+          <span class="choice-check">✓</span>
+        </button>
+        <button class="quality-card" data-quality="high" type="button">
+          <span class="quality-top"><span>03</span><span class="quality-tag">جزئیات بیشتر</span></span>
+          <span class="quality-symbol high-symbol"><i></i><i></i><i></i><i></i><i></i></span>
+          <strong>عالی</strong><small>برای رایانه‌های قدرتمند</small>
+          <span class="quality-detail">وضوح و افکت بیشتر</span>
+          <span class="choice-check">✓</span>
+        </button>
+      </div>
+      <div class="step-actions">
+        <button class="quiet-button" id="back-to-device" type="button">→ بازگشت</button>
+        <button class="primary-button" id="quality-continue" type="button" disabled>رفتن به منو <span>←</span></button>
+      </div>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">GRAPHICS PROFILE</span></footer>
+    </section>
+
+    <section class="screen" id="menu-screen" aria-labelledby="menu-title">
+      <div class="menu-intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> خوش برگشتی به CSWEB</div>
+        <h2 id="menu-title">بازی رو<br><em>شروع کن</em></h2>
+        <p class="lead">یک حالت رو انتخاب کن و وارد محیط سه‌بعدی شو</p>
+        <div class="profile-strip">
+          <span class="profile-avatar">CS</span>
+          <span><b id="selected-device-label">رایانه</b><small id="selected-quality-label">کیفیت متوسط</small></span>
+          <button id="change-setup" type="button">تغییر</button>
+        </div>
+      </div>
+      <div class="mode-grid">
+        <button class="mode-card online-card" id="open-online" type="button">
+          <span class="mode-index">01 / MULTIPLAYER</span>
+          <span class="mode-icon"><svg viewBox="0 0 48 48"><circle cx="18" cy="16" r="7"/><path d="M5 39c0-7 5-12 13-12s13 5 13 12M34 10a6 6 0 0 1 0 12M36 28c5 1 8 5 8 11"/></svg></span>
+          <strong>آنلاین</strong>
+          <small>اتاق‌ها و سرورهای بازی</small>
+          <span class="mode-action">ورود به لابی <b>←</b></span>
+          <span class="mode-glow"></span>
+        </button>
+        <button class="mode-card offline-card" id="open-offline" type="button">
+          <span class="mode-index">02 / LOCAL TRAINING</span>
+          <span class="mode-icon"><svg viewBox="0 0 48 48"><path d="M7 39V13l17-8 17 8v26H7Z"/><path d="M17 39V25h14v14M12 17h4M32 17h4"/></svg></span>
+          <strong>آفلاین</strong>
+          <small>تمرین محلی با حریف‌های کامپیوتری</small>
+          <span class="mode-action">شروع تمرین <b>←</b></span>
+          <span class="mode-glow"></span>
+        </button>
+      </div>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">SELECT GAME MODE</span></footer>
+    </section>
+
+    <section class="screen" id="online-screen" aria-labelledby="online-title">
+      <div class="subpage-heading">
+        <button class="back-button" id="online-back" type="button">→ بازگشت</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> بخش چندنفره</div>
+        <h2 id="online-title">لابی <em>آنلاین</em></h2>
+        <p class="lead">رابط لابی آماده است؛ برای اتصال بازیکنان، سرور چندنفره باید راه‌اندازی شود</p>
+      </div>
+      <div class="lobby-panel">
+        <div class="lobby-head"><span>سرورهای عمومی</span><span class="server-status"><i></i> اتصال سرور فعال نیست</span></div>
+        <div class="server-row"><span class="server-region">EU</span><span class="server-info"><b>اروپا</b><small>سرور بازی هنوز تنظیم نشده</small></span><span class="server-ping">— ms</span><span class="server-lock">قفل</span></div>
+        <div class="server-row"><span class="server-region">AS</span><span class="server-info"><b>آسیا</b><small>سرور بازی هنوز تنظیم نشده</small></span><span class="server-ping">— ms</span><span class="server-lock">قفل</span></div>
+        <div class="lobby-note"><span class="note-icon">i</span><span>این فهرست فعلاً نمایشی نیست که وانمود کند سروری وجود دارد؛ بعد از آماده‌شدن بک‌اند آنلاین، سرورها و ساخت اتاق به این قسمت متصل می‌شوند.</span></div>
+        <button class="primary-button disabled-button" type="button" disabled>اتصال به سرور <span>↗</span></button>
+      </div>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">ONLINE / PREVIEW</span></footer>
+    </section>
+
+    <section class="screen" id="offline-screen" aria-labelledby="offline-title">
+      <div class="subpage-heading">
+        <button class="back-button" id="offline-back" type="button">→ بازگشت</button>
+        <div class="eyebrow"><span class="eyebrow-line"></span> حالت محلی</div>
+        <h2 id="offline-title">تمرین <em>آفلاین</em></h2>
+        <p class="lead">نسخه فعلی شامل یک محیط Dust II و حریف‌های کامپیوتری است</p>
+      </div>
+      <div class="offline-panel">
+        <div class="offline-preview"><img src="./media/map-preview.jpg" alt="نمایی از محیط Dust II" /><span class="preview-label">DUST II / A SITE</span></div>
+        <div class="offline-details"><span class="status-pill"><i></i> آماده اجرا</span><h3>تمرین تک‌نفره</h3><p>برای اجرای بازی از همان موتور سه‌بعدی موجود در سورس استفاده می‌شود.</p><div class="detail-stats"><span><b>3D</b><small>محیط سه‌بعدی</small></span><span><b>BOT</b><small>حریف کامپیوتری</small></span><span><b>LOCAL</b><small>بدون سرور آنلاین</small></span></div><button class="primary-button" id="launch-game" type="button">اجرای بازی <span>←</span></button></div>
+      </div>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">OFFLINE / DUST II</span></footer>
+    </section>
+
+    <section class="game-screen" id="game-screen" aria-label="محیط بازی" hidden>
+      <iframe id="game-frame" title="CSWEB 3D game" allow="fullscreen; autoplay; microphone" src="about:blank"></iframe>
+      <div class="game-toolbar" id="game-toolbar">
+        <button class="toolbar-button" id="leave-game" type="button" title="خروج از بازی">✕ <span>خروج</span></button>
+        <div class="toolbar-title"><b>CSWEB</b><span>تمرین محلی</span></div>
+        <button class="toolbar-button" id="game-settings" type="button" title="تنظیمات">⚙ <span>تنظیمات</span></button>
+      </div>
+      <div class="touch-layer" id="touch-layer" hidden>
+        <div class="look-zone" id="look-zone" aria-label="برای چرخاندن دید لمس و حرکت بده"></div>
+        <div class="mobile-control stick-control" id="mobile-stick" aria-label="جوی‌استیک حرکت"><span class="stick-ring"></span><span class="stick-knob" id="stick-knob"></span><span class="drag-handle">⠿</span></div>
+        <button class="mobile-control action-control jump-control" id="mobile-jump" type="button"><span class="drag-handle">⠿</span><b>پرش</b></button>
+        <button class="mobile-control action-control crouch-control" id="mobile-crouch" type="button"><span class="drag-handle">⠿</span><b>خم‌شدن</b></button>
+        <button class="mobile-control pause-control" id="mobile-pause" type="button" aria-label="توقف">Ⅱ</button>
+        <div class="touch-hint" id="touch-hint">برای شروع، دکمه Play داخل بازی را لمس کن</div>
+      </div>
+      <div class="edit-hint" id="edit-hint" hidden><span>چیدمان را با کشیدن کنترل‌ها جابه‌جا کن</span><button id="finish-layout-edit" type="button">اتمام و ذخیره</button></div>
+    </section>
+
+    <div class="settings-backdrop" id="settings-backdrop" hidden></div>
+    <aside class="settings-panel" id="settings-panel" aria-labelledby="settings-title" hidden>
+      <div class="settings-header"><div><div class="eyebrow"><span class="eyebrow-line"></span> PREFERENCES</div><h2 id="settings-title">تنظیمات</h2></div><button class="icon-button close-settings" id="close-settings" type="button" aria-label="بستن">×</button></div>
+      <div class="settings-content">
+        <section class="setting-section"><h3>صدا</h3><div class="setting-row"><span><b>بلندگو</b><small>صدای محیط بازی</small></span><button class="switch" id="speaker-switch" type="button" role="switch" aria-checked="true"><i></i></button></div><label class="range-row"><span>میزان صدا</span><output id="volume-value">80%</output><input id="volume-slider" type="range" min="0" max="100" value="80" /></label><button class="secondary-button" id="speaker-test" type="button">پخش صدای آزمایشی <span>▶</span></button></section>
+        <section class="setting-section"><h3>میکروفون</h3><div class="setting-row"><span><b>آزمایش میکروفون</b><small id="mic-status">برای بررسی سطح صدا اجازه دسترسی بده</small></span><button class="secondary-button compact" id="mic-test" type="button">شروع تست</button></div><div class="mic-meter"><i id="mic-meter-fill"></i></div><p class="setting-note">این بخش فقط میکروفون دستگاه را آزمایش می‌کند؛ صدای زنده تا آماده‌شدن سرور آنلاین به بازیکنان دیگر ارسال نمی‌شود.</p></section>
+        <section class="setting-section mobile-settings" id="mobile-settings"><h3>کنترل‌های موبایل</h3><div class="setting-row"><span><b>چیدمان سفارشی</b><small>محل جوی‌استیک و دکمه‌ها را جابه‌جا کن</small></span><button class="secondary-button compact" id="edit-layout" type="button">ویرایش</button></div><label class="range-row"><span>اندازه کنترل‌ها</span><output id="control-size-value">100%</output><input id="control-size" type="range" min="75" max="135" step="5" value="100" /></label><label class="range-row"><span>شفافیت</span><output id="control-opacity-value">80%</output><input id="control-opacity" type="range" min="35" max="100" step="5" value="80" /></label><button class="secondary-button" id="reset-layout" type="button">بازنشانی چیدمان</button></section>
+        <div class="settings-footer"><span>CSWEB / BROWSER EDITION</span><button class="quiet-button" id="settings-done" type="button">تمام</button></div>
+      </div>
+    </aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
