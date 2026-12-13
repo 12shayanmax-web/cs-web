@@ -1,3 +1,4 @@
+import { RealtimeVoiceClient } from './realtime.js';
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
@@ -90,7 +91,183 @@ $('#quality-continue').addEventListener('click', () => {
   showScreen('menu-screen');
 });
 $('#change-setup').addEventListener('click', () => showScreen('device-screen'));
-$('#open-online').addEventListener('click', () => showScreen('online-screen'));
+const realtime = new RealtimeVoiceClient({
+  status(message) {
+    $('#connection-status').textContent = message;
+    const connected = message.includes('وصل') || message.includes('متصل');
+    $('#connection-indicator').classList.toggle('connected', connected);
+  },
+  error(message) {
+    toast(message);
+    $('#voice-status').textContent = message;
+  },
+  notice(message) {
+    toast(message);
+  },
+  mic(enabled) {
+    const button = $('#mic-toggle');
+    button.setAttribute('aria-pressed', String(enabled));
+    button.textContent = enabled ? 'خاموش‌کردن میکروفون' : 'روشن‌کردن میکروفون';
+    button.disabled = !realtime.room;
+    $('#voice-status').textContent = enabled
+      ? 'میکروفون روشن است؛ صدای تو فقط به اعضای همین اتاق ارسال می‌شود'
+      : 'میکروفون خاموش است؛ صدایی ارسال نمی‌شود';
+  },
+  speaker(enabled) {
+    $('#speaker-toggle').setAttribute('aria-pressed', String(enabled));
+    $('#speaker-toggle').textContent = enabled ? 'صدای دیگران: روشن' : 'صدای دیگران: خاموش';
+  },
+  room(room) {
+    renderActiveRoom(room);
+  },
+  rooms(rooms) {
+    renderPublicRooms(rooms);
+  }
+});
+
+const nicknameInput = $('#online-nickname');
+try {
+  nicknameInput.value = localStorage.getItem('csweb.nickname') || '';
+} catch { /* storage may be disabled */ }
+function getOnlineNickname() {
+  const value = nicknameInput.value.trim().slice(0, 20);
+  if (!value) {
+    nicknameInput.focus();
+    throw new Error('اول یک نام نمایشی وارد کن');
+  }
+  try { localStorage.setItem('csweb.nickname', value); } catch { /* storage may be disabled */ }
+  return value;
+}
+function renderActiveRoom(room) {
+  const panel = $('#room-panel');
+  panel.hidden = !room;
+  $('#mic-toggle').disabled = !room;
+  if (!room) {
+    $('#room-players').replaceChildren();
+    return;
+  }
+  $('#active-room-name').textContent = room.name || 'اتاق آنلاین';
+  $('#room-code-value').textContent = room.code || '------';
+  const players = Array.isArray(room.players) ? room.players : [];
+  $('#room-player-count').textContent = players.length.toLocaleString('fa-IR') + ' / ' + Number(room.maxPlayers || 6).toLocaleString('fa-IR');
+  const list = $('#room-players');
+  list.replaceChildren();
+  for (const player of players) {
+    const card = document.createElement('div');
+    card.className = 'room-player';
+    const avatar = document.createElement('span');
+    avatar.className = 'room-player-avatar';
+    avatar.textContent = (player.nickname || 'P').slice(0, 2).toUpperCase();
+    const name = document.createElement('span');
+    name.className = 'room-player-name';
+    name.textContent = player.nickname || 'بازیکن';
+    const role = document.createElement('span');
+    role.className = 'room-player-role';
+    role.textContent = player.id === room.hostId ? 'میزبان' : 'بازیکن';
+    const mic = document.createElement('span');
+    mic.className = 'room-player-mic';
+    mic.textContent = player.muted ? '×' : '♫';
+    mic.title = player.muted ? 'میکروفون خاموش' : 'میکروفون روشن';
+    card.append(avatar, name, role, mic);
+    list.append(card);
+  }
+}
+function renderPublicRooms(rooms) {
+  const list = $('#public-room-list');
+  const items = Array.isArray(rooms) ? rooms : [];
+  $('#room-list-count').textContent = items.length.toLocaleString('fa-IR') + ' اتاق';
+  list.replaceChildren();
+  if (!items.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-rooms';
+    empty.textContent = 'فعلاً اتاق بازی برای ورود وجود ندارد؛ می‌توانی اولین اتاق را بسازی';
+    list.append(empty);
+    return;
+  }
+  for (const room of items) {
+    const card = document.createElement('div');
+    card.className = 'public-room';
+    const info = document.createElement('div');
+    info.className = 'public-room-info';
+    const title = document.createElement('b');
+    title.textContent = room.name || 'اتاق دوستان';
+    const detail = document.createElement('small');
+    detail.textContent = Number(room.players || 0).toLocaleString('fa-IR') + ' از ' + Number(room.maxPlayers || 6).toLocaleString('fa-IR') + ' بازیکن';
+    info.append(title, detail);
+    const code = document.createElement('span');
+    code.className = 'public-room-code';
+    code.textContent = room.code || '';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'پیوستن';
+    button.disabled = Boolean(realtime.room) || Number(room.players) >= Number(room.maxPlayers);
+    button.addEventListener('click', async () => {
+      try {
+        await realtime.joinRoom(room.code, getOnlineNickname());
+      } catch (error) {
+        toast(error.message || 'اتصال به اتاق انجام نشد');
+      }
+    });
+    card.append(info, code, button);
+    list.append(card);
+  }
+}
+async function connectRealtime() {
+  try {
+    await realtime.connect();
+    realtime.refreshRooms();
+  } catch (error) {
+    $('#connection-status').textContent = error.message || 'اتصال به سرور برقرار نشد';
+    $('#connection-indicator').classList.remove('connected');
+  }
+}
+$('#open-online').addEventListener('click', () => {
+  showScreen('online-screen');
+  connectRealtime();
+});
+$('#refresh-rooms').addEventListener('click', connectRealtime);
+$('#create-room').addEventListener('click', async () => {
+  try {
+    const nickname = getOnlineNickname();
+    await realtime.createRoom($('#room-name').value.trim() || 'اتاق دوستان', nickname);
+  } catch (error) {
+    toast(error.message || 'ساخت اتاق انجام نشد');
+  }
+});
+$('#join-room').addEventListener('click', async () => {
+  try {
+    const code = $('#room-code').value.trim().toUpperCase();
+    if (code.length !== 6) throw new Error('کد اتاق باید ۶ حرف یا عدد داشته باشد');
+    await realtime.joinRoom(code, getOnlineNickname());
+  } catch (error) {
+    toast(error.message || 'ورود به اتاق انجام نشد');
+  }
+});
+$('#leave-room').addEventListener('click', () => realtime.leaveRoom());
+$('#mic-toggle').addEventListener('click', async () => {
+  const button = $('#mic-toggle');
+  button.disabled = true;
+  try {
+    await realtime.setMicrophone(!realtime.micEnabled);
+  } catch (error) {
+    toast(error.message || 'دسترسی به میکروفون انجام نشد');
+    $('#voice-status').textContent = error.message || 'میکروفون در دسترس نیست';
+  } finally {
+    button.disabled = !realtime.room;
+  }
+});
+$('#speaker-toggle').addEventListener('click', () => realtime.setSpeaker(!realtime.speakerEnabled));
+$('#copy-room-code').addEventListener('click', async () => {
+  const code = $('#room-code-value').textContent;
+  if (!code || code === '------') return;
+  try {
+    await navigator.clipboard.writeText(code);
+    toast('کد اتاق کپی شد');
+  } catch {
+    toast('کپی خودکار ممکن نیست؛ کد را دستی بردار');
+  }
+});
+window.addEventListener('pagehide', () => { realtime.close().catch(() => {}); });
 $('#online-back').addEventListener('click', () => showScreen('menu-screen'));
 $('#open-offline').addEventListener('click', () => showScreen('offline-screen'));
 $('#offline-back').addEventListener('click', () => showScreen('menu-screen'));
