@@ -1,0 +1,3 @@
+[submodule "game"]
+	path = game
+	url = https://github.com/StarKnightt/counter-strike-in-browser.git
