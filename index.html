@@ -130,17 +130,49 @@
       <div class="subpage-heading">
         <button class="back-button" id="online-back" type="button">→ بازگشت</button>
         <div class="eyebrow"><span class="eyebrow-line"></span> بخش چندنفره</div>
-        <h2 id="online-title">لابی <em>آنلاین</em></h2>
-        <p class="lead">رابط لابی آماده است؛ برای اتصال بازیکنان، سرور چندنفره باید راه‌اندازی شود</p>
+        <h2 id="online-title">اتاق‌های <em>آنلاین</em></h2>
+        <p class="lead">اتاق واقعی بساز، با کد دعوت وارد شو و با اعضای اتاق گفت‌وگوی صوتی داشته باش</p>
       </div>
-      <div class="lobby-panel">
-        <div class="lobby-head"><span>سرورهای عمومی</span><span class="server-status"><i></i> اتصال سرور فعال نیست</span></div>
-        <div class="server-row"><span class="server-region">EU</span><span class="server-info"><b>اروپا</b><small>سرور بازی هنوز تنظیم نشده</small></span><span class="server-ping">— ms</span><span class="server-lock">قفل</span></div>
-        <div class="server-row"><span class="server-region">AS</span><span class="server-info"><b>آسیا</b><small>سرور بازی هنوز تنظیم نشده</small></span><span class="server-ping">— ms</span><span class="server-lock">قفل</span></div>
-        <div class="lobby-note"><span class="note-icon">i</span><span>این فهرست فعلاً نمایشی نیست که وانمود کند سروری وجود دارد؛ بعد از آماده‌شدن بک‌اند آنلاین، سرورها و ساخت اتاق به این قسمت متصل می‌شوند.</span></div>
-        <button class="primary-button disabled-button" type="button" disabled>اتصال به سرور <span>↗</span></button>
+      <div class="realtime-panel">
+        <div class="realtime-status">
+          <span class="connection-indicator" id="connection-indicator"></span>
+          <span id="connection-status">در انتظار اتصال به سرور…</span>
+          <button class="quiet-button" id="refresh-rooms" type="button">تازه‌سازی</button>
+        </div>
+        <div class="realtime-form">
+          <label class="online-field"><span>نام نمایشی تو</span><input id="online-nickname" maxlength="20" autocomplete="nickname" placeholder="مثلاً Shayan" /></label>
+          <div class="room-action-grid">
+            <div class="room-action-card">
+              <label class="online-field"><span>نام اتاق جدید</span><input id="room-name" maxlength="32" placeholder="اتاق دوستان" /></label>
+              <button class="primary-button" id="create-room" type="button">ساخت اتاق <span>＋</span></button>
+            </div>
+            <div class="room-action-card">
+              <label class="online-field"><span>کد دعوت</span><input id="room-code" maxlength="6" autocomplete="off" placeholder="کد ۶ حرفی" dir="ltr" /></label>
+              <button class="secondary-button" id="join-room" type="button">ورود با کد <span>←</span></button>
+            </div>
+          </div>
+        </div>
+        <section class="active-room" id="room-panel" hidden aria-live="polite">
+          <div class="room-heading">
+            <div><small>اتاق فعال</small><h3 id="active-room-name">—</h3></div>
+            <div class="invite-code"><small>کد دعوت</small><b id="room-code-value">------</b><button id="copy-room-code" type="button">کپی کد</button></div>
+          </div>
+          <div class="room-members-heading"><b>اعضای اتاق</b><span id="room-player-count">۰ / ۶</span></div>
+          <div class="room-players" id="room-players"></div>
+          <div class="voice-controls">
+            <button class="voice-button mic-voice-button" id="mic-toggle" type="button" disabled aria-pressed="false">روشن‌کردن میکروفون</button>
+            <button class="voice-button" id="speaker-toggle" type="button" aria-pressed="true">صدای دیگران: روشن</button>
+            <button class="voice-button leave-voice-button" id="leave-room" type="button">خروج از اتاق</button>
+          </div>
+          <p class="voice-status" id="voice-status">میکروفون خاموش است؛ صدایی ارسال نمی‌شود</p>
+        </section>
+        <div class="public-rooms">
+          <div class="lobby-head"><span>اتاق‌های قابل ورود</span><span class="server-status"><i></i><span id="room-list-count">۰ اتاق</span></span></div>
+          <div class="public-room-list" id="public-room-list"><p class="empty-rooms">برای دریافت فهرست اتاق‌ها به سرور وصل شو</p></div>
+        </div>
+        <div class="lobby-note"><span class="note-icon">i</span><span>اتاق‌ها تا زمان روشن‌بودن سرور در حافظه نگهداری می‌شوند. صدا مستقیم و رمزگذاری‌شده بین مرورگر اعضا منتقل می‌شود و ضبط یا ذخیره نمی‌شود. این نسخه لابی و گفت‌وگوی صوتی دارد؛ همگام‌سازی خودِ مسابقه داخل نقشه هنوز فعال نیست.</span></div>
       </div>
-      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">ONLINE / PREVIEW</span></footer>
+      <footer class="screen-footer"><span>CSWEB نتیجه تلاش های بی وقفه ساخته شده توسط <b>shayan_ZP</b></span><span class="footer-right">ONLINE ROOMS / VOICE</span></footer>
     </section>
 
     <section class="screen" id="offline-screen" aria-labelledby="offline-title">
@@ -185,6 +217,7 @@
         <div class="settings-footer"><span>CSWEB / BROWSER EDITION</span><button class="quiet-button" id="settings-done" type="button">تمام</button></div>
       </div>
     </aside>
+    <div id="remote-audio-container" hidden></div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </main>
 </body>
