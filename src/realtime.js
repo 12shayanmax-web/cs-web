@@ -115,6 +115,7 @@ export class RealtimeVoiceClient {
   }
 
   async createRoom(name, nickname) {
+    this.currentNickname = String(nickname || "").trim().slice(0, 20);
     await this.connect();
     this.send({
       type: "create_room",
@@ -124,6 +125,7 @@ export class RealtimeVoiceClient {
   }
 
   async joinRoom(code, nickname) {
+    this.currentNickname = String(nickname || "").trim().slice(0, 20);
     await this.connect();
     this.send({
       type: "join_room",
@@ -202,6 +204,8 @@ export class RealtimeVoiceClient {
         for (const player of this.room.players || []) {
           if (player.id !== this.selfId) this.createPeer(player.id);
         }
+        if (this.micEnabled) this.send({ type: "set_mic", muted: false });
+        this.emit("mic", this.micEnabled);
         this.emit("status", "وارد اتاق شدی؛ برای صحبت میکروفون را روشن کن");
         return;
       case "room_updated":
